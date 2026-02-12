@@ -1,0 +1,89 @@
+/* Definição das variáveis de cor do Studio Pilari */
+:root {
+    --color-primary: #D8A5B3;
+    /* Rosa/Pêssego - Destaque Principal */
+    --color-secondary: #8EAC9A;
+    /* Verde Oliva/Musgo */
+    --color-dark: #333333;
+    /* Texto Principal */
+    --color-light: #F2F2F2;
+    /* Fundo Leve */
+}
+
+body {
+    background-color: var(--color-light);
+    /* Fundo claro e suave */
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: var(--color-dark);
+    position: relative;
+    /* Necessário para o canvas */
+}
+
+/* Container da Mensagem */
+.message-container {
+    background-color: white;
+    max-width: 600px;
+    z-index: 10;
+    /* Fica acima dos fogos */
+    position: relative;
+}
+
+.text-primary-color {
+    color: var(--color-primary);
+}
+
+.text-secondary-color {
+    color: var(--color-secondary);
+}
+
+/* Estilo do Cartão da Mensagem (Caixa de texto com o coração) */
+.card-message {
+    background-color: var(--color-light);
+    border: 1px solid var(--color-secondary);
+}
+
+/* Botão de CTA do Presente */
+.btn-present-cta {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+    /* Efeito que chama a atenção */
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-present-cta:hover {
+    background-color: #C08C99;
+    border-color: #C08C99;
+    transform: scale(1.05);
+}
+
+/* Animação para o botão */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Estilo para o Canvas dos Fogos */
+#birthday-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* Fica atrás da mensagem */
+    pointer-events: none;
+    /* Não interfere no clique da mensagem */
+}

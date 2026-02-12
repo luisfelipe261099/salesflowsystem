@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#007AFF">
+    <title>Teste Mobile - Sistema de Gestão</title>
+    <link rel="stylesheet" href="assets/css/design-system.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/mobile-enhancements.css">
+    <style>
+        body {
+            margin: 0;
+            padding: var(--spacing-4);
+            background: var(--bg-secondary);
+        }
+
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .test-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: var(--spacing-6);
+            border-radius: var(--radius-xl);
+            margin-bottom: var(--spacing-6);
+            text-align: center;
+        }
+
+        .test-section {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-5);
+            margin-bottom: var(--spacing-4);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .test-section h2 {
+            margin-top: 0;
+            color: var(--color-primary);
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--spacing-4);
+        }
+
+        .test-item {
+            padding: var(--spacing-3);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-3);
+        }
+
+        .test-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .test-label {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .device-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-3);
+            margin-top: var(--spacing-4);
+        }
+
+        .info-card {
+            background: var(--bg-secondary);
+            padding: var(--spacing-3);
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+
+        .info-value {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+        }
+
+        .info-label {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+            margin-top: var(--spacing-1);
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-2);
+        }
+
+        @media (max-width: 480px) {
+            .button-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: var(--radius-full);
+            margin-right: var(--spacing-2);
+        }
+
+        .status-ok {
+            background: var(--color-success);
+        }
+
+        .status-warning {
+            background: var(--color-warning);
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .checklist li {
+            padding: var(--spacing-2) 0;
+            border-bottom: var(--border-width) solid var(--border-color);
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <!-- Header -->
+        <div class="test-header">
+            <h1 style="margin: 0 0 var(--spacing-2) 0;">📱 Teste Mobile</h1>
+            <p style="margin: 0; opacity: 0.9;">Verifique as otimizações implementadas</p>
+        </div>
+
+        <!-- Informações do Dispositivo -->
+        <div class="test-section">
+            <h2>📊 Informações do Dispositivo</h2>
+            <div class="device-info">
+                <div class="info-card">
+                    <div class="info-value" id="screenWidth">-</div>
+                    <div class="info-label">Largura</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value" id="screenHeight">-</div>
+                    <div class="info-label">Altura</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value" id="devicePixelRatio">-</div>
+                    <div class="info-label">DPR</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value" id="orientation">-</div>
+                    <div class="info-label">Orientação</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teste de Touch Targets -->
+        <div class="test-section">
+            <h2>👆 Touch Targets (44x44px)</h2>
+            <div class="test-label">Todos os botões devem ser fáceis de tocar:</div>
+            <div class="button-grid">
+                <button class="btn btn-primary">Primário</button>
+                <button class="btn btn-secondary">Secundário</button>
+                <button class="btn btn-success">Sucesso</button>
+                <button class="btn btn-danger">Perigo</button>
+            </div>
+            <div style="margin-top: var(--spacing-3);">
+                <button class="btn btn-sm btn-outline-primary">Botão Pequeno (36px)</button>
+            </div>
+        </div>
+
+        <!-- Teste de Formulários -->
+        <div class="test-section">
+            <h2>📝 Formulários (Sem Zoom iOS)</h2>
+            <div class="test-label">Inputs com font-size 16px para prevenir zoom:</div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" placeholder="seu@email.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Senha</label>
+                <input type="password" class="form-input" placeholder="••••••••">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Telefone</label>
+                <input type="tel" class="form-input" placeholder="(11) 99999-9999">
+            </div>
+        </div>
+
+        <!-- Teste de Componentes -->
+        <div class="test-section">
+            <h2>🎨 Componentes Responsivos</h2>
+            
+            <div class="test-item">
+                <div class="test-label">Badges</div>
+                <div style="display: flex; gap: var(--spacing-2); flex-wrap: wrap;">
+                    <span class="badge badge-primary">Primário</span>
+                    <span class="badge badge-success">Sucesso</span>
+                    <span class="badge badge-warning">Aviso</span>
+                    <span class="badge badge-danger">Perigo</span>
+                </div>
+            </div>
+
+            <div class="test-item">
+                <div class="test-label">Alerts</div>
+                <div class="alert alert-success">
+                    ✅ Operação realizada com sucesso!
+                </div>
+            </div>
+
+            <div class="test-item">
+                <div class="test-label">Card</div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Título do Card</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Conteúdo do card responsivo com padding otimizado para mobile.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-sm btn-primary">Ação</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checklist de Otimizações -->
+        <div class="test-section">
+            <h2>✅ Otimizações Implementadas</h2>
+            <ul class="checklist">
+                <li>
+                    <span class="status-indicator status-ok"></span>
+                    Touch targets mínimos de 44x44px
+                </li>
+                <li>
+                    <span class="status-indicator status-ok"></span>
+                    Tipografia responsiva otimizada
+                </li>
+                <li>
+                    <span class="status-indicator status-ok"></span>
+                    Inputs com font-size 16px (sem zoom iOS)
+                </li>
+                <li>
+                    <span class="status-indicator status-ok"></span>
+                    Safe Area support (iPhone X+)
+                </li>
+                <li>
+                    <span class="status-indicator status-ok"></span>
+                    Scroll suave (-webkit-overflow-scrolling)
+                </li>
+                <li>
+                    <span class="status-indicator status-ok"></span>
+                    Feedback visual em toques
+                </li>
+                <li>
+                    <span class="status-indicator status-ok"></span>
+                    Performance GPU-accelerated
+                </li>
+                <li>
+                    <span class="status-indicator status-ok"></span>
+                    Meta tags mobile completas
+                </li>
+            </ul>
+        </div>
+
+        <!-- Teste de Notificações -->
+        <div class="test-section">
+            <h2>🔔 Notificações</h2>
+            <div class="button-grid">
+                <button class="btn btn-success" onclick="testNotification('success')">Sucesso</button>
+                <button class="btn btn-danger" onclick="testNotification('error')">Erro</button>
+                <button class="btn btn-warning" onclick="testNotification('warning')">Aviso</button>
+                <button class="btn btn-secondary" onclick="testNotification('info')">Info</button>
+            </div>
+        </div>
+
+        <!-- Links de Navegação -->
+        <div class="test-section">
+            <h2>🔗 Testar Páginas</h2>
+            <div style="display: flex; flex-direction: column; gap: var(--spacing-2);">
+                <a href="login.html" class="btn btn-outline-primary">Tela de Login</a>
+                <a href="dashboard.html" class="btn btn-outline-primary">Dashboard</a>
+                <a href="orcamentos.html" class="btn btn-outline-primary">Orçamentos</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/icons.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        // Atualizar informações do dispositivo
+        function updateDeviceInfo() {
+            document.getElementById('screenWidth').textContent = window.innerWidth + 'px';
+            document.getElementById('screenHeight').textContent = window.innerHeight + 'px';
+            document.getElementById('devicePixelRatio').textContent = window.devicePixelRatio;
+            
+            const orientation = window.innerWidth > window.innerHeight ? '📱' : '📱';
+            const orientationText = window.innerWidth > window.innerHeight ? 'Landscape' : 'Portrait';
+            document.getElementById('orientation').textContent = orientationText;
+        }
+
+        // Atualizar ao carregar e ao redimensionar
+        updateDeviceInfo();
+        window.addEventListener('resize', updateDeviceInfo);
+        window.addEventListener('orientationchange', updateDeviceInfo);
+
+        // Teste de notificações
+        function testNotification(type) {
+            const messages = {
+                success: 'Operação realizada com sucesso!',
+                error: 'Erro ao processar a solicitação.',
+                warning: 'Atenção! Verifique os dados.',
+                info: 'Informação importante para você.'
+            };
+
+            if (window.Notification && window.Notification[type]) {
+                window.Notification[type](messages[type]);
+            }
+        }
+
+        // Log de informações úteis
+        console.log('📱 Informações do Dispositivo:');
+        console.log('Largura:', window.innerWidth);
+        console.log('Altura:', window.innerHeight);
+        console.log('DPR:', window.devicePixelRatio);
+        console.log('User Agent:', navigator.userAgent);
+        console.log('Touch Support:', 'ontouchstart' in window);
+    </script>
+</body>
+</html>
+

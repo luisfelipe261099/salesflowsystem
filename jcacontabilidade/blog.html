@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights Contábeis | JCA Contabilidade - Blog</title>
+    <meta name="description" content="Artigos e análises exclusivas sobre Malha Fiscal, planejamento tributário, RH e gestão para o crescimento do seu negócio.">
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        /* Adições de CSS ESPECÍFICAS para o Blog (Blog.html) */
+        
+        .blog-hero {
+            padding: 80px 0 40px;
+            text-align: center;
+            background-color: var(--color-light);
+        }
+        
+        .blog-hero h1 {
+            font-size: 3rem;
+        }
+
+        .featured-post {
+            background-color: var(--color-background);
+            border: 1px solid var(--color-light);
+            border-radius: 12px;
+            margin-bottom: 80px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s;
+        }
+
+        .featured-post:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .featured-image {
+            width: 45%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .featured-content {
+            width: 55%;
+            padding: 40px;
+        }
+
+        .featured-content h2 {
+            text-align: left;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .post-meta {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .article-card {
+            background-color: var(--color-background);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .article-body {
+            padding: 25px;
+        }
+
+        .article-body h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 0;
+            min-height: 60px; /* Garante que todos os títulos tenham altura similar */
+        }
+        
+        .article-body p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* Responsividade para Blog */
+        @media (max-width: 900px) {
+            .featured-post {
+                flex-direction: column;
+            }
+            .featured-image, .featured-content {
+                width: 100%;
+            }
+            .featured-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">JCA Contabilidade</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="servicos.html">Soluções</a></li>
+                    <li><a href="index.html#diferenciais">Diferenciais</a></li>
+                    <li><a href="blog.html">Insights</a></li>
+                    <li><a href="#contato" class="btn btn-primary-outline">Fale Conosco</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="blog-hero">
+        <div class="container">
+            <p class="pre-title">| JCA Insights |</p>
+            <h1>O Conhecimento Estratégico para o Seu Negócio.</h1>
+            <p class="subtitle" style="max-width: 700px; margin-bottom: 0;">Análises, guias práticos e tendências fiscais escritas por especialistas para manter você à frente.</p>
+        </div>
+    </section>
+
+    <section class="section-blog">
+        <div class="container">
+            <div class="featured-post">
+                <img src="https://via.placeholder.com/600x400/1c1c1e/FFFFFF?text=Foco+em+Malha+Fiscal" alt="Imagem em destaque sobre fiscalização" class="featured-image">
+                <div class="featured-content">
+                    <p class="post-meta">Especialidade | 15 de Novembro de 2025</p>
+                    <h2>[GUIA COMPLETO] Como a JCA Reduz o Risco de Malha Fiscal em 5 Passos.</h2>
+                    <p>Entenda o que é Malha Fiscal, quais são os principais gatilhos de notificação e as estratégias defensivas que utilizamos para proteger o patrimônio da sua empresa.</p>
+                    <a href="blog/malha-fiscal-guia.html" class="link-arrow">Ler Guia Completo</a>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="text-align: left; margin-bottom: 40px; border-bottom: 2px solid var(--color-light); padding-bottom: 10px;">Últimas Publicações</h2>
+            
+            <div class="posts-grid">
+                
+                <a href="blog/esocial-descomplicado.html" class="article-card">
+                    <img src="https://via.placeholder.com/400x200/007aff/FFFFFF?text=eSocial+DP" alt="Imagem sobre gestão de RH">
+                    <div class="article-body">
+                        <p class="post-meta">RH & Pessoal | 10 de Novembro</p>
+                        <h3>eSocial Descomplicado: O que Sua Empresa Precisa Saber em 2026.</h3>
+                        <p>Dicas essenciais para evitar multas e garantir a conformidade nas obrigações trabalhistas.</p>
+                        <span class="link-arrow">Continuar Lendo</span>
+                    </div>
+                </a>
+
+                <a href="blog/mei-migracao.html" class="article-card">
+                    <img src="https://via.placeholder.com/400x200/007aff/FFFFFF?text=MEI+Crescendo" alt="Imagem sobre crescimento de pequenos negócios">
+                    <div class="article-body">
+                        <p class="post-meta">Pequenos Negócios | 01 de Novembro</p>
+                        <h3>Meu MEI Cresceu: Qual o Momento Ideal para Mudar de Regime Tributário?</h3>
+                        <p>Análise de faturamento, vantagens e desvantagens na migração de MEI para ME ou EPP.</p>
+                        <span class="link-arrow">Continuar Lendo</span>
+                    </div>
+                </a>
+
+                <a href="blog/planejamento-lucro-real.html" class="article-card">
+                    <img src="https://via.placeholder.com/400x200/007aff/FFFFFF?text=Planejamento+Tributario" alt="Imagem sobre gráficos de análise">
+                    <div class="article-body">
+                        <p class="post-meta">Fiscal | 25 de Outubro</p>
+                        <h3>Lucro Real ou Presumido: Como Fazer a Melhor Escolha no Planejamento Anual.</h3>
+                        <p>Um comparativo detalhado para otimizar a carga tributária da sua Pessoa Jurídica.</p>
+                        <span class="link-arrow">Continuar Lendo</span>
+                    </div>
+                </a>
+                
+                </div>
+            
+            <div style="text-align: center; margin-top: 60px;">
+                <a href="blog.html" class="btn btn-primary-outline">Ver Mais Insights Anteriores</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contato" class="cta-final-premium">
+        <div class="container">
+            <h2>Transforme Conhecimento em Ação.</h2>
+            <p>Se você tem dúvidas complexas, fale diretamente com nossos especialistas.</p>
+            <a href="https://wa.me/5541988584456" target="_blank" class="btn btn-hero btn-large">Fale com a Consultoria</a>
+        </div>
+    </section>
+
+    <footer class="main-footer-premium">
+        <div class="container">
+            <div class="footer-links-grid">
+                <div><h4>JCA Contabilidade</h4><p>Estratégia, Precisão, Futuro.</p></div>
+                <div><h4>Explorar</h4><ul><li><a href="servicos.html">Nossas Soluções</a></li><li><a href="blog.html">Insights (Blog)</a></li><li><a href="carreiras.html">Carreiras</a></li></ul></div>
+                <div><h4>Legal</h4><ul><li><a href="politica-privacidade.html">Política de Privacidade</a></li><li><a href="termos.html">Termos de Serviço</a></li></ul></div>
+                <div>
+                    <h4>Fale Conosco</h4>
+                    <p>comercial@jcacontabilidade.com.br</p>
+                    <p>(41) 98858-4456</p>
+                    <p>Curitiba - PR</p>
+                </div>
+            </div>
+            <div class="copyright-premium">
+                <p>&copy; 2025 JCA Contabilidade. Todos os direitos reservados. Projetado para o sucesso.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="menu.js"></script>
+</body>
+</html>

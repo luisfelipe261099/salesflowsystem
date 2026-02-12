@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#007AFF">
+    <title>Configurações - Sistema de Gestão Comercial</title>
+    <link rel="stylesheet" href="assets/css/design-system.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/mobile-enhancements.css">
+    <style>
+        .settings-container {
+            max-width: 1200px;
+        }
+
+        .settings-tabs {
+            display: flex;
+            gap: var(--spacing-2);
+            margin-bottom: var(--spacing-6);
+            border-bottom: 2px solid var(--border-color);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .settings-tab {
+            padding: var(--spacing-3) var(--spacing-5);
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--text-secondary);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            white-space: nowrap;
+            min-height: 44px;
+        }
+
+        .settings-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+        }
+
+        .settings-tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .settings-section {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-6);
+            margin-bottom: var(--spacing-5);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .settings-section-title {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-1);
+        }
+
+        .settings-section-subtitle {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-5);
+        }
+
+        .settings-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-4) 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .settings-row:last-child {
+            border-bottom: none;
+        }
+
+        .settings-row-info {
+            flex: 1;
+        }
+
+        .settings-row-title {
+            font-weight: var(--font-weight-medium);
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-1);
+        }
+
+        .settings-row-description {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+
+        .settings-row-control {
+            margin-left: var(--spacing-4);
+        }
+
+        .profile-avatar-section {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-5);
+            margin-bottom: var(--spacing-5);
+        }
+
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            flex-shrink: 0;
+        }
+
+        .profile-avatar-actions {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-2);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-4);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 52px;
+            height: 32px;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-tertiary);
+            transition: var(--transition-base);
+            border-radius: 32px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: var(--transition-base);
+            border-radius: 50%;
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: var(--color-primary);
+        }
+
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(20px);
+        }
+
+        .danger-zone {
+            border: 2px solid var(--color-danger);
+            background: rgba(255, 59, 48, 0.05);
+        }
+
+        .danger-zone .settings-section-title {
+            color: var(--color-danger);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .settings-tabs {
+                gap: 0;
+                margin-bottom: var(--spacing-4);
+            }
+
+            .settings-tab {
+                padding: var(--spacing-2) var(--spacing-3);
+                font-size: var(--font-size-sm);
+            }
+
+            .settings-section {
+                padding: var(--spacing-4);
+                margin-bottom: var(--spacing-4);
+            }
+
+            .settings-section-title {
+                font-size: var(--font-size-lg);
+            }
+
+            .settings-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--spacing-3);
+                padding: var(--spacing-3) 0;
+            }
+
+            .settings-row-control {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .settings-row-control .btn {
+                width: 100%;
+            }
+
+            .profile-avatar-section {
+                flex-direction: column;
+                text-align: center;
+                gap: var(--spacing-4);
+            }
+
+            .profile-avatar-large {
+                width: 100px;
+                height: 100px;
+                font-size: var(--font-size-3xl);
+            }
+
+            .profile-avatar-actions {
+                width: 100%;
+            }
+
+            .profile-avatar-actions .btn {
+                width: 100%;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-3);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .settings-tab {
+                padding: var(--spacing-2);
+                font-size: var(--font-size-xs);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z" />
+                </svg>
+            </div>
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-name">SalesFlow</div>
+                <div class="sidebar-brand-tagline">Gestão Comercial</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Menu Principal</div>
+                <a href="dashboard.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="orcamentos.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+                    <span>Orçamentos</span>
+                    <span class="nav-item-badge">3</span>
+                </a>
+                <a href="vendas.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" /></svg>
+                    <span>Vendas</span>
+                </a>
+                <a href="clientes.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg>
+                    <span>Clientes</span>
+                </a>
+                <a href="produtos.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
+                    <span>Produtos</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Relatórios</div>
+                <a href="relatorios.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+                    <span>Analytics</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Configurações</div>
+                <a href="configuracoes.html" class="nav-item active">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    <span>Configurações</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="sidebar-user-avatar">JD</div>
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-name">João Silva</div>
+                    <div class="sidebar-user-role">Administrador</div>
+                </div>
+                <svg class="sidebar-user-menu" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" /></svg>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-left">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                </button>
+                
+                <div class="header-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+                    <input type="text" placeholder="Buscar...">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button class="header-action">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" /></svg>
+                    <span class="header-action-badge"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <div class="main-body">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">⚙️ Configurações</h1>
+                    <p class="page-subtitle">Gerencie as configurações do sistema e da sua conta</p>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="settings-tabs">
+                <button class="settings-tab active">Perfil</button>
+                <button class="settings-tab">Empresa</button>
+                <button class="settings-tab">Preferências</button>
+                <button class="settings-tab">Segurança</button>
+                <button class="settings-tab">Notificações</button>
+                <button class="settings-tab">Integrações</button>
+            </div>
+
+            <div class="settings-container">
+                <!-- Perfil do Usuário -->
+                <div class="settings-section">
+                    <h2 class="settings-section-title">Informações do Perfil</h2>
+                    <p class="settings-section-subtitle">Atualize suas informações pessoais</p>
+
+                    <div class="profile-avatar-section">
+                        <div class="profile-avatar-large">JD</div>
+                        <div class="profile-avatar-actions">
+                            <button class="btn btn-outline-primary">
+                                <span id="uploadIcon"></span>
+                                Alterar Foto
+                            </button>
+                            <button class="btn btn-outline-danger">
+                                <span id="trashIcon"></span>
+                                Remover Foto
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div>
+                            <label class="form-label">Nome Completo</label>
+                            <input type="text" class="form-input" value="João Silva" placeholder="Seu nome completo">
+                        </div>
+                        <div>
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" value="joao.silva@email.com" placeholder="seu@email.com">
+                        </div>
+                        <div>
+                            <label class="form-label">Telefone</label>
+                            <input type="tel" class="form-input" value="(11) 98765-4321" placeholder="(00) 00000-0000">
+                        </div>
+                        <div>
+                            <label class="form-label">Cargo</label>
+                            <input type="text" class="form-input" value="Administrador" placeholder="Seu cargo">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: var(--spacing-5); display: flex; gap: var(--spacing-3);">
+                        <button class="btn btn-primary">
+                            <span id="saveIcon"></span>
+                            Salvar Alterações
+                        </button>
+                        <button class="btn btn-outline-secondary">Cancelar</button>
+                    </div>
+                </div>
+
+                <!-- Preferências do Sistema -->
+                <div class="settings-section">
+                    <h2 class="settings-section-title">Preferências do Sistema</h2>
+                    <p class="settings-section-subtitle">Personalize a experiência do sistema</p>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Modo Escuro</div>
+                            <div class="settings-row-description">Ativar tema escuro para reduzir o cansaço visual</div>
+                        </div>
+                        <div class="settings-row-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Idioma</div>
+                            <div class="settings-row-description">Selecione o idioma do sistema</div>
+                        </div>
+                        <div class="settings-row-control">
+                            <select class="form-select" style="min-width: 200px;">
+                                <option selected>Português (BR)</option>
+                                <option>English (US)</option>
+                                <option>Español</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Fuso Horário</div>
+                            <div class="settings-row-description">Ajuste o fuso horário para exibição de datas</div>
+                        </div>
+                        <div class="settings-row-control">
+                            <select class="form-select" style="min-width: 200px;">
+                                <option selected>América/São Paulo (GMT-3)</option>
+                                <option>América/Manaus (GMT-4)</option>
+                                <option>América/Rio_Branco (GMT-5)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Formato de Moeda</div>
+                            <div class="settings-row-description">Como os valores monetários serão exibidos</div>
+                        </div>
+                        <div class="settings-row-control">
+                            <select class="form-select" style="min-width: 200px;">
+                                <option selected>R$ 1.234,56 (BRL)</option>
+                                <option>$ 1,234.56 (USD)</option>
+                                <option>€ 1.234,56 (EUR)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notificações -->
+                <div class="settings-section">
+                    <h2 class="settings-section-title">Notificações</h2>
+                    <p class="settings-section-subtitle">Gerencie como você recebe notificações</p>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Notificações por Email</div>
+                            <div class="settings-row-description">Receber atualizações importantes por email</div>
+                        </div>
+                        <div class="settings-row-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Notificações Push</div>
+                            <div class="settings-row-description">Receber notificações no navegador</div>
+                        </div>
+                        <div class="settings-row-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Alertas de Estoque Baixo</div>
+                            <div class="settings-row-description">Ser notificado quando produtos estiverem com estoque baixo</div>
+                        </div>
+                        <div class="settings-row-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Novos Orçamentos</div>
+                            <div class="settings-row-description">Notificar sobre novos orçamentos criados</div>
+                        </div>
+                        <div class="settings-row-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zona de Perigo -->
+                <div class="settings-section danger-zone">
+                    <h2 class="settings-section-title">⚠️ Zona de Perigo</h2>
+                    <p class="settings-section-subtitle">Ações irreversíveis - proceda com cautela</p>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Exportar Dados</div>
+                            <div class="settings-row-description">Baixar todos os seus dados em formato JSON</div>
+                        </div>
+                        <div class="settings-row-control">
+                            <button class="btn btn-outline-secondary">
+                                <span id="downloadIcon"></span>
+                                Exportar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Desativar Conta</div>
+                            <div class="settings-row-description">Desativar temporariamente sua conta</div>
+                        </div>
+                        <div class="settings-row-control">
+                            <button class="btn btn-outline-warning">Desativar</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Excluir Conta</div>
+                            <div class="settings-row-description">Excluir permanentemente sua conta e todos os dados</div>
+                        </div>
+                        <div class="settings-row-control">
+                            <button class="btn btn-danger">Excluir Conta</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/icons.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        // Inserir ícones
+        document.getElementById('uploadIcon').innerHTML = getIcon('upload');
+        document.getElementById('trashIcon').innerHTML = getIcon('trash');
+        document.getElementById('saveIcon').innerHTML = getIcon('check');
+        document.getElementById('downloadIcon').innerHTML = getIcon('download');
+    </script>
+</body>
+</html>
+

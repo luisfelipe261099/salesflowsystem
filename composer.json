@@ -1,0 +1,27 @@
+{
+    "name": "salesflow/sistema-gestao-comercial",
+    "description": "Sistema de Gestão Comercial Multi-Tenant com Trial e Geração de PDF",
+    "type": "project",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "SalesFlow Team"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "tecnickcom/tcpdf": "^6.6",
+        "phpmailer/phpmailer": "^6.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "SalesFlow\\": "classes/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    }
+}
+

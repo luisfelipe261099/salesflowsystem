@@ -1,0 +1,260 @@
+/* Definição das variáveis de cor baseadas na sua logo (Rosa/Pêssego e Verde Oliva) */
+:root {
+    --color-primary: #D8A5B3;
+    /* Rosa/Pêssego - Destaque Principal */
+    --color-secondary: #8EAC9A;
+    /* Verde Oliva/Musgo - Secundário (Usado para fundos escuros/CTA) */
+    --color-dark: #333333;
+    /* Texto Principal */
+    --color-light: #F2F2F2;
+    /* Fundo Leve */
+    --color-text-light: #555555;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--color-dark);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+.fw-bold {
+    font-weight: 700;
+    /* Destaque nos títulos */
+}
+
+/* -------------------- 1. NAVEGAÇÃO E HEADER -------------------- */
+#main-navbar {
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link {
+    color: var(--color-dark) !important;
+    font-weight: 500;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--color-primary) !important;
+}
+
+/* Botão de Ação CTA no Header */
+.btn-cta {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-cta:hover {
+    background-color: #C08C99;
+    border-color: #C08C99;
+    transform: translateY(-1px);
+}
+
+/* -------------------- 2. HERO SECTION -------------------- */
+.hero {
+    /* Mantenha uma imagem de fundo de Pilates de alta qualidade no hero-background.jpg */
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('hero-background.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 90vh;
+    padding: 100px 0;
+}
+
+.hero h1 {
+    color: white;
+}
+
+/* Botões de Destaque */
+.btn-primary-hero {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+.btn-secondary-hero {
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-secondary-hero:hover {
+    background-color: white;
+    color: var(--color-dark);
+}
+
+/* -------------------- 3. SEÇÕES DE CONTEÚDO -------------------- */
+.bg-light-section {
+    background-color: var(--color-light);
+}
+
+/* Tags de Destaque */
+.text-bg-secondary-tag {
+    background-color: var(--color-secondary) !important;
+    color: white !important;
+    padding: 0.3em 0.8em;
+    border-radius: 50rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.text-primary-color {
+    color: var(--color-primary);
+}
+
+/* Lista com Ícones (Fisioterapia) */
+.list-checked li {
+    padding-left: 1.5em;
+    text-indent: -1.5em;
+    margin-bottom: 0.5rem;
+}
+
+/* Imagens da Seção de Serviços (Pilates e Fisioterapia) - AJUSTE DE TAMANHO */
+#servicos img {
+    max-width: 450px;
+    /* Limita o tamanho máximo das imagens */
+    width: 100%;
+    /* Mantém responsivo */
+    object-fit: cover;
+    /* Garante boa aparência */
+}
+
+/* Imagem da Seção Sobre (Quem Somos) - AJUSTE DE TAMANHO */
+#sobre img {
+    max-width: 400px;
+    /* Limita o tamanho máximo da imagem */
+    width: 100%;
+    /* Mantém responsivo */
+    object-fit: cover;
+    /* Garante boa aparência */
+}
+
+/* Botão de Destaque na Seção Sobre */
+.btn-outline-primary-light {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn-outline-primary-light:hover {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+/* Ícones nos Diferenciais */
+.icon-primary {
+    font-size: 3.5rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+/* -------------------- 4. LOCALIZAÇÃO E MAPA -------------------- */
+.map-container {
+    overflow: hidden;
+    position: relative;
+    height: 400px;
+    /* Altura fixa para o mapa */
+}
+
+.map-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* -------------------- 5. CTA FINAL -------------------- */
+.cta-final {
+    background-color: var(--color-secondary);
+}
+
+.btn-cta-invert {
+    background-color: white;
+    border: 2px solid white;
+    color: var(--color-secondary);
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-cta-invert:hover {
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    transform: translateY(-2px);
+}
+
+/* -------------------- 6. FOOTER -------------------- */
+footer {
+    background-color: var(--color-dark);
+    color: white;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: var(--color-primary);
+}
+
+/* -------------------- 7. WHATSAPP FLUTUANTE -------------------- */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25D366;
+    /* Verde WhatsApp */
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 3px #999;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s;
+}
+
+.whatsapp-float:hover {
+    color: #FFF;
+    transform: scale(1.1);
+}
+
+/* RESPONSIVIDADE PEQUENA (ajustes finais) */
+@media (max-width: 991.98px) {
+    .hero {
+        min-height: 50vh;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .navbar-collapse {
+        background-color: white;
+        padding: 15px;
+        border-radius: 5px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-toggler {
+        border-color: var(--color-primary);
+    }
+
+    /* Ajustes responsivos para imagens em mobile */
+    #servicos img,
+    #sobre img {
+        max-width: 100%;
+    }
+}

@@ -1,0 +1,367 @@
+/**
+ * 📱 Mobile Enhancements
+ * Melhorias específicas para dispositivos móveis
+ */
+
+/* ============================================
+   TOUCH INTERACTIONS
+   ============================================ */
+
+/* Remover highlight azul no tap (iOS/Android) */
+* {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+/* Melhorar área de toque para elementos clicáveis */
+a, button, input, select, textarea, [role="button"], .clickable {
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Feedback visual ao tocar */
+.btn:active,
+.nav-item:active,
+.header-action:active,
+.dropdown-item:active {
+    opacity: 0.7;
+    transform: scale(0.98);
+}
+
+/* ============================================
+   SCROLL SUAVE
+   ============================================ */
+html {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+.sidebar-nav,
+.activity-list,
+.table-container,
+.tabs {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ============================================
+   INPUTS MOBILE
+   ============================================ */
+
+/* Prevenir zoom automático no iOS */
+@media (max-width: 768px) {
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="search"],
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
+
+/* Melhorar aparência de inputs no iOS */
+input,
+select,
+textarea {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+/* Estilo customizado para checkbox e radio */
+input[type="checkbox"],
+input[type="radio"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    position: relative;
+    transition: all var(--transition-fast);
+}
+
+input[type="radio"] {
+    border-radius: var(--radius-full);
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 6px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: var(--radius-full);
+}
+
+/* ============================================
+   SAFE AREA (iPhone X+)
+   ============================================ */
+@supports (padding: max(0px)) {
+    .main-header {
+        padding-left: max(var(--spacing-4), env(safe-area-inset-left));
+        padding-right: max(var(--spacing-4), env(safe-area-inset-right));
+    }
+
+    .main-body {
+        padding-left: max(var(--spacing-4), env(safe-area-inset-left));
+        padding-right: max(var(--spacing-4), env(safe-area-inset-right));
+        padding-bottom: max(var(--spacing-4), env(safe-area-inset-bottom));
+    }
+
+    .sidebar {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .login-container {
+        padding-bottom: max(var(--spacing-4), env(safe-area-inset-bottom));
+    }
+}
+
+/* ============================================
+   PULL TO REFRESH (Prevenir)
+   ============================================ */
+body {
+    overscroll-behavior-y: contain;
+}
+
+.main-content,
+.sidebar {
+    overscroll-behavior: contain;
+}
+
+/* ============================================
+   ORIENTAÇÃO
+   ============================================ */
+
+/* Mensagem de orientação (opcional) */
+@media (max-width: 768px) and (orientation: landscape) {
+    .landscape-notice {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: var(--color-warning);
+        color: white;
+        padding: var(--spacing-2);
+        text-align: center;
+        font-size: var(--font-size-sm);
+        z-index: 99999;
+    }
+}
+
+/* ============================================
+   PERFORMANCE MOBILE
+   ============================================ */
+
+/* Otimizar animações para mobile */
+@media (max-width: 768px) {
+    * {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Usar transform para animações (GPU accelerated) */
+    .sidebar,
+    .modal,
+    .dropdown-menu {
+        will-change: transform;
+    }
+
+    /* Reduzir motion para usuários que preferem */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* ============================================
+   GESTOS MOBILE
+   ============================================ */
+
+/* Prevenir seleção de texto em elementos de UI */
+.btn,
+.nav-item,
+.header-action,
+.tab,
+.badge,
+.metric-card,
+.orcamento-card {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Permitir seleção em conteúdo */
+p,
+.activity-text,
+.orcamento-cliente,
+input,
+textarea {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+/* ============================================
+   LOADING STATES MOBILE
+   ============================================ */
+@media (max-width: 768px) {
+    .skeleton {
+        background: linear-gradient(
+            90deg,
+            var(--color-gray-200) 25%,
+            var(--color-gray-100) 50%,
+            var(--color-gray-200) 75%
+        );
+        background-size: 200% 100%;
+        animation: loading 1.5s ease-in-out infinite;
+    }
+
+    @keyframes loading {
+        0% {
+            background-position: 200% 0;
+        }
+        100% {
+            background-position: -200% 0;
+        }
+    }
+}
+
+/* ============================================
+   BOTTOM NAVIGATION (Opcional)
+   ============================================ */
+@media (max-width: 768px) {
+    .bottom-nav {
+        display: none; /* Ativar se necessário */
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--bg-primary);
+        border-top: var(--border-width) solid var(--border-color);
+        padding: var(--spacing-2) var(--spacing-2) calc(var(--spacing-2) + env(safe-area-inset-bottom));
+        z-index: var(--z-fixed);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .bottom-nav-items {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+    }
+
+    .bottom-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-1);
+        padding: var(--spacing-2);
+        color: var(--text-secondary);
+        font-size: var(--font-size-xs);
+        text-decoration: none;
+        min-width: 60px;
+        transition: color var(--transition-fast);
+    }
+
+    .bottom-nav-item svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .bottom-nav-item.active {
+        color: var(--color-primary);
+    }
+}
+
+/* ============================================
+   SWIPE GESTURES (Preparação)
+   ============================================ */
+.swipeable {
+    touch-action: pan-y;
+}
+
+.swipe-actions {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .swipe-actions {
+        display: flex;
+        gap: var(--spacing-2);
+    }
+}
+
+/* ============================================
+   TOAST NOTIFICATIONS MOBILE
+   ============================================ */
+@media (max-width: 768px) {
+    .notification {
+        left: var(--spacing-2) !important;
+        right: var(--spacing-2) !important;
+        top: auto !important;
+        bottom: calc(var(--spacing-4) + env(safe-area-inset-bottom)) !important;
+        min-width: auto !important;
+        max-width: none !important;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY MOBILE
+   ============================================ */
+
+/* Aumentar área de toque para elementos pequenos */
+@media (max-width: 768px) {
+    .btn-icon::before,
+    .header-action::before,
+    .nav-item::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* Focus visível para navegação por teclado */
+@media (max-width: 768px) {
+    *:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+

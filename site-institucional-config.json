@@ -1,0 +1,278 @@
+{
+  "site": {
+    "name": "SalesFlow - Site Institucional",
+    "version": "1.0.0",
+    "description": "Site institucional moderno e responsivo com design padrão Apple",
+    "author": "SalesFlow Team",
+    "lastUpdated": "2024-11-12",
+    "status": "production-ready"
+  },
+  "files": {
+    "main": "site-institucional.html",
+    "test": "site-institucional-test.html",
+    "readme": "SITE-INSTITUCIONAL-README.md",
+    "styles": "assets/css/site-institucional.css",
+    "scripts": "assets/js/site-institucional.js",
+    "images": "assets/images/"
+  },
+  "dependencies": {
+    "bootstrap": {
+      "version": "5.3.0",
+      "cdn": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css",
+      "js": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+    },
+    "fonts": {
+      "google-fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    }
+  },
+  "design": {
+    "colors": {
+      "primary": "#007AFF",
+      "primary-dark": "#0051D5",
+      "secondary": "#5856D6",
+      "success": "#34C759",
+      "warning": "#FF9500",
+      "danger": "#FF3B30",
+      "light": "#f5f5f7",
+      "dark": "#1d1d1f",
+      "gray": "#86868b",
+      "gray-light": "#e5e5ea"
+    },
+    "typography": {
+      "font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif",
+      "font-sizes": {
+        "xs": "12px",
+        "sm": "14px",
+        "base": "16px",
+        "lg": "18px",
+        "xl": "20px",
+        "2xl": "24px",
+        "3xl": "32px",
+        "4xl": "48px"
+      },
+      "font-weights": {
+        "light": 300,
+        "regular": 400,
+        "medium": 500,
+        "semibold": 600,
+        "bold": 700
+      }
+    },
+    "spacing": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px",
+      "2xl": "48px"
+    },
+    "border-radius": {
+      "sm": "8px",
+      "md": "12px",
+      "lg": "16px",
+      "xl": "20px"
+    }
+  },
+  "sections": [
+    {
+      "id": "navigation",
+      "name": "Navigation",
+      "type": "navbar",
+      "sticky": true,
+      "responsive": true
+    },
+    {
+      "id": "hero",
+      "name": "Hero Section",
+      "type": "hero",
+      "cta": true,
+      "image": true
+    },
+    {
+      "id": "features",
+      "name": "Features",
+      "type": "grid",
+      "columns": 3,
+      "items": 6
+    },
+    {
+      "id": "pricing",
+      "name": "Pricing",
+      "type": "pricing",
+      "plans": 3,
+      "featured": "Business"
+    },
+    {
+      "id": "testimonials",
+      "name": "Testimonials",
+      "type": "carousel",
+      "items": 3
+    },
+    {
+      "id": "faq",
+      "name": "FAQ",
+      "type": "accordion",
+      "items": 5
+    },
+    {
+      "id": "stats",
+      "name": "Statistics",
+      "type": "stats",
+      "animated": true,
+      "items": 4
+    },
+    {
+      "id": "cta",
+      "name": "Call to Action",
+      "type": "cta",
+      "background": "gradient"
+    },
+    {
+      "id": "footer",
+      "name": "Footer",
+      "type": "footer",
+      "columns": 4
+    }
+  ],
+  "pricing": {
+    "plans": [
+      {
+        "name": "Simple",
+        "price": 99.90,
+        "currency": "BRL",
+        "billing": "monthly",
+        "features": [
+          "1 vendedor no sistema",
+          "Acesso único ao sistema",
+          "Relatórios personalizados",
+          "Suporte por email",
+          "Orçamentos ilimitados",
+          "Gestão de clientes"
+        ]
+      },
+      {
+        "name": "Business",
+        "price": 399.90,
+        "currency": "BRL",
+        "billing": "monthly",
+        "featured": true,
+        "features": [
+          "50 vendedores no sistema",
+          "Acesso múltiplo",
+          "Gestão administrativa",
+          "Relatórios personalizados",
+          "Suporte prioritário",
+          "Controle de permissões"
+        ]
+      },
+      {
+        "name": "Premium",
+        "price": 499.90,
+        "currency": "BRL",
+        "billing": "monthly",
+        "features": [
+          "200 vendedores no sistema",
+          "Acesso múltiplo ilimitado",
+          "Gestão administrativa avançada",
+          "Relatórios personalizados",
+          "Suporte 24/7",
+          "Integração com APIs"
+        ]
+      }
+    ]
+  },
+  "performance": {
+    "lighthouse-score": "90+",
+    "load-time": "< 2s",
+    "total-size": "< 500KB",
+    "responsive": "100%"
+  },
+  "breakpoints": {
+    "mobile": {
+      "min": 320,
+      "max": 767
+    },
+    "tablet": {
+      "min": 768,
+      "max": 1199
+    },
+    "desktop": {
+      "min": 1200,
+      "max": 9999
+    }
+  },
+  "browsers": {
+    "chrome": "90+",
+    "firefox": "88+",
+    "safari": "14+",
+    "edge": "90+",
+    "opera": "76+"
+  },
+  "devices": {
+    "mobile": [
+      "iPhone SE (375x667)",
+      "iPhone 12 (390x844)",
+      "iPhone 14 (390x844)",
+      "iPhone 14 Pro Max (430x932)",
+      "Android (360x800)"
+    ],
+    "tablet": [
+      "iPad Mini (768x1024)",
+      "iPad Air (768x1024)",
+      "iPad Pro (1024x1366)"
+    ],
+    "desktop": [
+      "1024x768",
+      "1366x768",
+      "1920x1080",
+      "2560x1440"
+    ]
+  },
+  "features": {
+    "smooth-scroll": true,
+    "sticky-navbar": true,
+    "animations": true,
+    "lazy-loading": true,
+    "dark-mode": false,
+    "notifications": true,
+    "parallax": true,
+    "counter-animation": true
+  },
+  "seo": {
+    "title": "SalesFlow - Gestão Comercial Inteligente",
+    "description": "Sistema de Gestão Comercial SaaS moderno e elegante com design inspirado na Apple",
+    "keywords": [
+      "gestão comercial",
+      "SaaS",
+      "orçamentos",
+      "vendas",
+      "CRM",
+      "sistema de vendas"
+    ],
+    "og-image": "assets/images/dashboard-preview.svg",
+    "theme-color": "#007AFF"
+  },
+  "deployment": {
+    "hosting": [
+      "Shared Hosting (FTP)",
+      "VPS (Git)",
+      "Vercel",
+      "Netlify",
+      "AWS",
+      "Google Cloud"
+    ],
+    "requirements": {
+      "server": "Any (static files)",
+      "php": "Not required",
+      "database": "Not required",
+      "ssl": "Recommended"
+    }
+  },
+  "maintenance": {
+    "update-frequency": "Monthly",
+    "backup-frequency": "Weekly",
+    "monitoring": "Google Analytics",
+    "support": "Email"
+  }
+}
+

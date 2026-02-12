@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#007AFF">
+    <title>Relatórios - Sistema de Gestão Comercial</title>
+    <link rel="stylesheet" href="assets/css/design-system.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/mobile-enhancements.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        .filter-section {
+            background: var(--bg-primary);
+            padding: var(--spacing-5);
+            border-radius: var(--radius-xl);
+            margin-bottom: var(--spacing-6);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-4);
+            margin-bottom: var(--spacing-4);
+        }
+
+        .export-actions {
+            display: flex;
+            gap: var(--spacing-3);
+            flex-wrap: wrap;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: var(--spacing-4);
+            margin-bottom: var(--spacing-6);
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            padding: var(--spacing-5);
+            border-radius: var(--radius-xl);
+            color: white;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .kpi-card.success {
+            background: linear-gradient(135deg, var(--color-success) 0%, #30D158 100%);
+        }
+
+        .kpi-card.warning {
+            background: linear-gradient(135deg, var(--color-warning) 0%, #FFB340 100%);
+        }
+
+        .kpi-card.danger {
+            background: linear-gradient(135deg, var(--color-danger) 0%, #FF6B6B 100%);
+        }
+
+        .kpi-label {
+            font-size: var(--font-size-sm);
+            opacity: 0.9;
+            margin-bottom: var(--spacing-2);
+        }
+
+        .kpi-value {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .kpi-change {
+            font-size: var(--font-size-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-1);
+        }
+
+        .kpi-change svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .charts-section {
+            display: grid;
+            gap: var(--spacing-6);
+        }
+
+        .chart-container {
+            background: var(--bg-primary);
+            padding: var(--spacing-6);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-5);
+        }
+
+        .chart-title {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+        }
+
+        .chart-subtitle {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-top: var(--spacing-1);
+        }
+
+        .chart-canvas {
+            position: relative;
+            height: 350px;
+        }
+
+        .top-items-list {
+            display: grid;
+            gap: var(--spacing-3);
+        }
+
+        .top-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-3);
+            padding: var(--spacing-3);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+        }
+
+        .top-item-rank {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-full);
+            background: var(--color-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: var(--font-weight-bold);
+            font-size: var(--font-size-sm);
+            flex-shrink: 0;
+        }
+
+        .top-item-rank.gold {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+        }
+
+        .top-item-rank.silver {
+            background: linear-gradient(135deg, #C0C0C0 0%, #808080 100%);
+        }
+
+        .top-item-rank.bronze {
+            background: linear-gradient(135deg, #CD7F32 0%, #8B4513 100%);
+        }
+
+        .top-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .top-item-name {
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-1);
+        }
+
+        .top-item-meta {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+
+        .top-item-value {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .filter-section {
+                padding: var(--spacing-4);
+                margin-bottom: var(--spacing-4);
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-3);
+            }
+
+            .export-actions {
+                width: 100%;
+            }
+
+            .export-actions .btn {
+                flex: 1;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-3);
+                margin-bottom: var(--spacing-4);
+            }
+
+            .kpi-card {
+                padding: var(--spacing-4);
+            }
+
+            .kpi-value {
+                font-size: var(--font-size-2xl);
+            }
+
+            .chart-container {
+                padding: var(--spacing-4);
+            }
+
+            .chart-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--spacing-2);
+            }
+
+            .chart-title {
+                font-size: var(--font-size-lg);
+            }
+
+            .chart-canvas {
+                height: 250px;
+            }
+
+            .top-item {
+                padding: var(--spacing-2);
+            }
+
+            .top-item-rank {
+                width: 28px;
+                height: 28px;
+                font-size: var(--font-size-xs);
+            }
+
+            .top-item-value {
+                font-size: var(--font-size-base);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .export-actions {
+                flex-direction: column;
+            }
+
+            .export-actions .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) and (orientation: landscape) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .chart-canvas {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z" />
+                </svg>
+            </div>
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-name">SalesFlow</div>
+                <div class="sidebar-brand-tagline">Gestão Comercial</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Menu Principal</div>
+                <a href="dashboard.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="orcamentos.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+                    <span>Orçamentos</span>
+                    <span class="nav-item-badge">3</span>
+                </a>
+                <a href="vendas.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" /></svg>
+                    <span>Vendas</span>
+                </a>
+                <a href="clientes.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg>
+                    <span>Clientes</span>
+                </a>
+                <a href="produtos.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
+                    <span>Produtos</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Relatórios</div>
+                <a href="relatorios.html" class="nav-item active">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+                    <span>Analytics</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Configurações</div>
+                <a href="configuracoes.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    <span>Configurações</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="sidebar-user-avatar">JD</div>
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-name">João Silva</div>
+                    <div class="sidebar-user-role">Administrador</div>
+                </div>
+                <svg class="sidebar-user-menu" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" /></svg>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-left">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                </button>
+                
+                <div class="header-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+                    <input type="text" placeholder="Buscar...">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button class="header-action">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" /></svg>
+                    <span class="header-action-badge"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <div class="main-body">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">📊 Relatórios & Analytics</h1>
+                    <p class="page-subtitle">Análise detalhada do desempenho do seu negócio</p>
+                </div>
+            </div>
+
+            <!-- Filtros e Exportação -->
+            <div class="filter-section">
+                <div class="filter-grid">
+                    <div>
+                        <label class="form-label">Período</label>
+                        <select class="form-select">
+                            <option>Últimos 7 dias</option>
+                            <option>Últimos 30 dias</option>
+                            <option selected>Últimos 3 meses</option>
+                            <option>Últimos 6 meses</option>
+                            <option>Último ano</option>
+                            <option>Personalizado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Tipo de Relatório</label>
+                        <select class="form-select">
+                            <option selected>Geral</option>
+                            <option>Vendas</option>
+                            <option>Produtos</option>
+                            <option>Clientes</option>
+                            <option>Financeiro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Comparar com</label>
+                        <select class="form-select">
+                            <option selected>Período anterior</option>
+                            <option>Mesmo período ano passado</option>
+                            <option>Sem comparação</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="export-actions">
+                    <button class="btn btn-outline-primary">
+                        <span id="pdfIcon"></span>
+                        Exportar PDF
+                    </button>
+                    <button class="btn btn-outline-primary">
+                        <span id="excelIcon"></span>
+                        Exportar Excel
+                    </button>
+                    <button class="btn btn-outline-primary">
+                        <span id="csvIcon"></span>
+                        Exportar CSV
+                    </button>
+                    <button class="btn btn-primary">
+                        <span id="refreshIcon"></span>
+                        Atualizar Dados
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPIs -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Receita Total</div>
+                    <div class="kpi-value">R$ 127.450</div>
+                    <div class="kpi-change">
+                        <span id="upIcon1"></span>
+                        +15.3% vs período anterior
+                    </div>
+                </div>
+                <div class="kpi-card success">
+                    <div class="kpi-label">Ticket Médio</div>
+                    <div class="kpi-value">R$ 1.432</div>
+                    <div class="kpi-change">
+                        <span id="upIcon2"></span>
+                        +8.7% vs período anterior
+                    </div>
+                </div>
+                <div class="kpi-card warning">
+                    <div class="kpi-label">Taxa de Conversão</div>
+                    <div class="kpi-value">68.5%</div>
+                    <div class="kpi-change">
+                        <span id="downIcon1"></span>
+                        -2.1% vs período anterior
+                    </div>
+                </div>
+                <div class="kpi-card danger">
+                    <div class="kpi-label">Inadimplência</div>
+                    <div class="kpi-value">12.3%</div>
+                    <div class="kpi-change">
+                        <span id="downIcon2"></span>
+                        -4.5% vs período anterior
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos e Listas -->
+            <div class="charts-section">
+                <!-- Gráfico de Receita -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Evolução da Receita</div>
+                            <div class="chart-subtitle">Comparação com período anterior</div>
+                        </div>
+                    </div>
+                    <div class="chart-canvas">
+                        <canvas id="receitaChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Produtos -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">🏆 Top 5 Produtos Mais Vendidos</div>
+                            <div class="chart-subtitle">Últimos 3 meses</div>
+                        </div>
+                    </div>
+                    <div class="top-items-list">
+                        <div class="top-item">
+                            <div class="top-item-rank gold">1</div>
+                            <div class="top-item-info">
+                                <div class="top-item-name">Detergente Multiuso Premium 5L</div>
+                                <div class="top-item-meta">234 unidades vendidas</div>
+                            </div>
+                            <div class="top-item-value">R$ 28.450</div>
+                        </div>
+                        <div class="top-item">
+                            <div class="top-item-rank silver">2</div>
+                            <div class="top-item-info">
+                                <div class="top-item-name">Desinfetante Lavanda 2L</div>
+                                <div class="top-item-meta">198 unidades vendidas</div>
+                            </div>
+                            <div class="top-item-value">R$ 19.800</div>
+                        </div>
+                        <div class="top-item">
+                            <div class="top-item-rank bronze">3</div>
+                            <div class="top-item-info">
+                                <div class="top-item-name">Sabão em Pó 1kg</div>
+                                <div class="top-item-meta">176 unidades vendidas</div>
+                            </div>
+                            <div class="top-item-value">R$ 15.840</div>
+                        </div>
+                        <div class="top-item">
+                            <div class="top-item-rank">4</div>
+                            <div class="top-item-info">
+                                <div class="top-item-name">Álcool Gel 70% 500ml</div>
+                                <div class="top-item-meta">145 unidades vendidas</div>
+                            </div>
+                            <div class="top-item-value">R$ 10.875</div>
+                        </div>
+                        <div class="top-item">
+                            <div class="top-item-rank">5</div>
+                            <div class="top-item-info">
+                                <div class="top-item-name">Luva de Látex (100un)</div>
+                                <div class="top-item-meta">132 unidades vendidas</div>
+                            </div>
+                            <div class="top-item-value">R$ 9.240</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/icons.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        // Inserir ícones
+        document.getElementById('pdfIcon').innerHTML = getIcon('download');
+        document.getElementById('excelIcon').innerHTML = getIcon('download');
+        document.getElementById('csvIcon').innerHTML = getIcon('download');
+        document.getElementById('refreshIcon').innerHTML = getIcon('refresh');
+        document.getElementById('upIcon1').innerHTML = getIcon('trendingUp');
+        document.getElementById('upIcon2').innerHTML = getIcon('trendingUp');
+        document.getElementById('downIcon1').innerHTML = getIcon('trendingDown');
+        document.getElementById('downIcon2').innerHTML = getIcon('trendingDown');
+
+        // Gráfico de Receita
+        const ctx = document.getElementById('receitaChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+                datasets: [{
+                    label: 'Período Atual',
+                    data: [32000, 38000, 35000, 42000, 45000, 48000, 52000, 49000, 55000, 58000, 62000, 65000],
+                    borderColor: '#007AFF',
+                    backgroundColor: 'rgba(0, 122, 255, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: 'Período Anterior',
+                    data: [28000, 32000, 30000, 35000, 38000, 40000, 42000, 41000, 45000, 48000, 50000, 52000],
+                    borderColor: '#8E8E93',
+                    backgroundColor: 'rgba(142, 142, 147, 0.05)',
+                    tension: 0.4,
+                    fill: true,
+                    borderDash: [5, 5]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': R$ ' + context.parsed.y.toLocaleString('pt-BR');
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return 'R$ ' + (value / 1000) + 'k';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
